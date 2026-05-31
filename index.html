@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5a7a3e">
+<!-- HTML immer revalidieren (verhindert veraltete Seiten), aber Bilder/Audio
+     dürfen weiter gecacht werden. no-cache = revalidieren, NICHT no-store. -->
+<meta http-equiv="Cache-Control" content="no-cache">
+<title>Die Stimmen des Waldes · Le voci del bosco · Voices of the woods — Elfenweg Obervintl</title>
+<meta name="description" content="Echte Vogelstimmen vom Naturlehrpfad Elfenweg in Obervintl/Vandoies di Sopra. Aufnahmen aus Bioakustik-Monitoring, dreisprachig DE/IT/EN.">
+<meta property="og:title" content="Die Stimmen des Waldes — Elfenweg Obervintl">
+<meta property="og:description" content="Echte Vogelstimmen vom Naturlehrpfad Elfenweg. DE/IT/EN.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%235a7a3e'/%3E%3Cpath d='M16 38c4-8 10-12 16-12s12 4 16 12' stroke='%23f5ecd9' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='22' r='3' fill='%237a2838'/%3E%3C/svg%3E">
+<style>
+:root{
+  --green-banner:#5a7a3e;
+  --green-deep:#3b4f24;
+  --green-muted:#7a8a5e;
+  --green-soft:rgba(122,138,94,.22);
+  --cream-bg:#efe2c8;
+  --cream-card:#f5ecd9;
+  --cream-deep:#e3d4b3;
+  --text-main:#2c3a1b;
+  --text-italic:#4a5d2e;
+  --burgund:#7a2838;
+  --burgund-bright:#9c3548;
+  --burgund-deep:#5e1f2c;
+  --shadow-card:0 1px 2px rgba(60,50,30,.06),0 6px 18px rgba(60,50,30,.08);
+  --serif:Georgia,'Times New Roman',Cambria,'DejaVu Serif',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--green-banner)}
+body{
+  margin:0;
+  font-family:var(--serif);
+  color:var(--text-main);
+  background:var(--cream-bg);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.page{
+  max-width:560px;
+  margin:0 auto;
+  background:var(--cream-bg);
+  min-height:100vh;
+  position:relative;
+}
+
+/* ---------- BANNER ---------- */
+.banner{
+  background:var(--green-banner);
+  color:var(--cream-card);
+  padding:30px 22px 14px;
+  text-align:center;
+}
+/* Sprachleiste – bleibt beim Scrollen oben kleben */
+.lang-bar{
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:var(--green-banner);
+  padding:8px 22px 12px;
+  border-radius:0 0 22px 22px;
+  box-shadow:0 3px 10px rgba(40,35,20,.18);
+}
+.lang-bar::after{
+  content:'';
+  position:absolute;
+  left:22%;right:22%;
+  bottom:-4px;
+  height:3px;
+  background:var(--burgund);
+  border-radius:2px;
+  opacity:.85;
+  pointer-events:none;
+}
+.title-stack{
+  font-family:var(--serif);
+  line-height:1.18;
+  letter-spacing:.2px;
+}
+.title-stack .t1{font-size:24px;font-weight:600}
+.title-stack .t2{font-size:18px;font-style:italic;opacity:.94;margin-top:2px}
+.title-stack .t3{font-size:18px;opacity:.94}
+.trail-line{
+  font-family:var(--sans);
+  font-size:11px;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  margin-top:14px;
+  opacity:.78;
+}
+.lang-pills{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+}
+.lang-pill{
+  font-family:var(--sans);
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:1px;
+  min-width:48px;
+  min-height:36px;
+  padding:8px 18px;
+  border-radius:999px;
+  border:1px solid rgba(245,236,217,.45);
+  background:transparent;
+  color:rgba(245,236,217,.82);
+  cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.lang-pill:hover{color:var(--cream-card);border-color:var(--cream-card)}
+.lang-pill.on{
+  background:var(--cream-card);
+  color:var(--green-deep);
+  border-color:var(--cream-card);
+}
+
+/* ---------- POEM (always trilingual) ---------- */
+.poem{
+  padding:24px 26px 8px;
+  font-family:var(--serif);
+  font-style:italic;
+  color:var(--text-italic);
+  text-align:center;
+}
+.poem p{
+  margin:0;
+  font-size:15px;
+  line-height:1.6;
+  color:var(--green-deep);
+}
+
+/* ---------- INTRO ---------- */
+.intro{
+  padding:8px 22px 22px;
+  font-size:15px;
+  color:var(--text-main);
+}
+.intro p{margin:0}
+.intro p::first-letter{
+  font-size:1.9em;
+  font-weight:600;
+  color:var(--burgund);
+  line-height:1;
+  padding-right:2px;
+  font-family:var(--serif);
+}
+
+/* ---------- SPECIES CARDS ---------- */
+.cards{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  padding:6px 14px 22px;
+}
+.bird-card{
+  background:var(--cream-card);
+  border-radius:14px;
+  padding:14px 14px 16px;
+  box-shadow:var(--shadow-card);
+  border:1px solid rgba(122,138,94,.15);
+}
+.bird-main{
+  display:flex;
+  align-items:flex-start;
+  gap:15px;
+  margin-bottom:13px;
+}
+.bird-info{
+  flex:1;
+  min-width:0;
+  padding-top:2px;
+}
+.bird-img-wrap{
+  width:96px;height:96px;
+  border-radius:50%;
+  overflow:hidden;
+  flex-shrink:0;
+  background:var(--cream-card);
+  position:relative;
+  border:1px solid rgba(122,138,94,.2);
+}
+/* Feldführer-Piktogramme (transparente SVG) vollständig zeigen, nicht beschneiden */
+.bird-img-wrap img{
+  width:100%;height:100%;
+  object-fit:contain;
+  padding:8px;
+  box-sizing:border-box;
+  display:block;
+}
+.bird-img-fallback{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:40px;
+  color:var(--green-muted);
+  background:linear-gradient(135deg,var(--cream-deep),var(--cream-card));
+}
+.bird-name{
+  min-width:0;
+}
+.bird-name .common{
+  font-family:var(--serif);
+  font-size:17px;
+  font-weight:600;
+  color:var(--green-deep);
+  letter-spacing:.1px;
+  line-height:1.2;
+}
+.bird-name .sci{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:12.5px;
+  color:var(--green-muted);
+  margin-top:3px;
+}
+.bird-desc{
+  font-size:13.5px;
+  line-height:1.55;
+  color:var(--text-italic);
+  margin:8px 0 0;
+}
+.audio-row{
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+.play-btn{
+  width:48px;height:48px;
+  border-radius:50%;
+  background:var(--burgund);
+  color:var(--cream-card);
+  border:0;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  transition:background .15s,transform .1s;
+  -webkit-tap-highlight-color:transparent;
+}
+.play-btn:hover{background:var(--burgund-bright)}
+.play-btn:active{transform:scale(.95)}
+.play-btn.on{background:var(--green-deep)}
+.play-btn:disabled{
+  background:var(--green-soft);
+  color:var(--green-muted);
+  cursor:not-allowed;
+}
+.play-btn svg{width:20px;height:20px;display:block}
+.prog-bg{
+  flex:1;
+  height:5px;
+  background:rgba(58,79,36,.13);
+  border-radius:999px;
+  overflow:hidden;
+  min-width:0;
+}
+.prog-bar{
+  height:100%;
+  width:0;
+  background:var(--burgund);
+  transition:width .08s linear;
+}
+.audio-row.on .prog-bar{background:var(--green-deep)}
+.time-display{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--green-muted);
+  min-width:34px;
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+.audio-status{
+  flex:1;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:12.5px;
+  color:var(--green-muted);
+  text-align:center;
+}
+
+/* ---------- PROJECT SECTION ---------- */
+.project{
+  margin:6px 14px 22px;
+  background:var(--cream-card);
+  border-radius:14px;
+  padding:18px 18px 20px;
+  border:1px solid rgba(122,138,94,.15);
+  box-shadow:var(--shadow-card);
+}
+.project h2{
+  font-family:var(--serif);
+  font-size:17px;
+  font-weight:600;
+  color:var(--burgund);
+  margin:0 0 8px;
+  letter-spacing:.2px;
+}
+.project p{
+  margin:0;
+  font-size:14px;
+  line-height:1.6;
+  color:var(--text-main);
+}
+
+/* ---------- FOOTER ---------- */
+.foot{
+  background:var(--green-banner);
+  color:var(--cream-card);
+  padding:22px 22px 26px;
+  border-radius:22px 22px 0 0;
+  text-align:center;
+}
+.foot-partners{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  font-family:var(--sans);
+  font-size:12px;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+  opacity:.92;
+}
+.foot-partners .label{
+  font-size:10px;
+  letter-spacing:1.6px;
+  opacity:.7;
+  margin-bottom:4px;
+}
+.foot-tech{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:11.5px;
+  margin-top:14px;
+  opacity:.68;
+  letter-spacing:.3px;
+}
+.foot-tech a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- LANG TOGGLE ---------- */
+.lang-block{display:none}
+.lang-block.show{display:block}
+.lang-inline{display:none}
+.lang-inline.show{display:inline}
+
+/* ---------- ERROR ---------- */
+.fatal{
+  margin:24px 18px;
+  padding:18px;
+  background:var(--cream-card);
+  border-left:3px solid var(--burgund);
+  border-radius:6px;
+  font-size:14px;
+  color:var(--text-main);
+}
+.fatal code{
+  font-family:var(--mono);
+  background:rgba(122,40,56,.08);
+  padding:1px 5px;
+  border-radius:3px;
+  font-size:.9em;
+}
+
+/* ---------- ACCESSIBILITY ---------- */
+:focus-visible{
+  outline:2px solid var(--burgund-bright);
+  outline-offset:2px;
+}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+/* ---------- WIDER VIEWPORT POLISH ---------- */
+@media (min-width:480px){
+  .banner{padding:36px 28px 26px}
+  .title-stack .t1{font-size:28px}
+  .title-stack .t2,.title-stack .t3{font-size:19px}
+  .poem{padding:30px 36px 12px}
+  .intro{padding:8px 30px 26px;font-size:15.5px}
+  .cards{padding:6px 18px 26px}
+  .project{margin:6px 18px 26px;padding:22px 22px 24px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="banner">
+    <div class="title-stack">
+      <div class="t1" id="title-de">Die Stimmen des Waldes</div>
+      <div class="t2" id="title-it">Le voci del bosco</div>
+      <div class="t3" id="title-en">Voices of the woods</div>
+    </div>
+    <div class="trail-line" id="subtitle">Elfenweg Obervintl · Sentiero degli elfi</div>
+  </header>
+
+  <div class="lang-bar">
+    <div class="lang-pills" role="group" aria-label="Sprache / Lingua / Language">
+      <button class="lang-pill on" data-lang="de" aria-pressed="true">DE</button>
+      <button class="lang-pill" data-lang="it" aria-pressed="false">IT</button>
+      <button class="lang-pill" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+
+  <section class="poem" id="poem" aria-label="Gedicht / Poesia / Poem">
+    <!-- alle drei Sprachen, immer sichtbar -->
+  </section>
+
+  <section class="intro" aria-label="Einführung / Introduzione / Introduction">
+    <p class="lang-block" data-lang="de" id="intro-de"></p>
+    <p class="lang-block" data-lang="it" id="intro-it"></p>
+    <p class="lang-block" data-lang="en" id="intro-en"></p>
+  </section>
+
+  <section class="cards" id="cards" aria-label="Vogelarten / Specie di uccelli / Bird species"></section>
+
+  <section class="project" aria-label="Projekt / Progetto / Project">
+    <h2 class="lang-block" data-lang="de" id="project-title-de"></h2>
+    <h2 class="lang-block" data-lang="it" id="project-title-it"></h2>
+    <h2 class="lang-block" data-lang="en" id="project-title-en"></h2>
+    <p class="lang-block" data-lang="de" id="project-body-de"></p>
+    <p class="lang-block" data-lang="it" id="project-body-it"></p>
+    <p class="lang-block" data-lang="en" id="project-body-en"></p>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-partners">
+      <div class="label">In Zusammenarbeit mit · In collaborazione con · In partnership with</div>
+      <div id="partners"></div>
+    </div>
+    <div class="foot-tech" id="tech"></div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  // Play/Pause-Icons werden als echte DOM-Knoten gebaut (kein innerHTML,
+  // keine externen Icon-Fonts) – sicher und offline-tauglich.
+  function makeIcon(type){
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('fill', 'currentColor');
+    path.setAttribute('d', type === 'pause' ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M8 5v14l11-7z');
+    svg.appendChild(path);
+    return svg;
+  }
+  function setIcon(el, type){
+    while(el.firstChild) el.removeChild(el.firstChild);
+    el.appendChild(makeIcon(type));
+  }
+
+  const STORAGE_KEY = 'elfenweg-lang';
+  const SUPPORTED = ['de','it','en'];
+
+  let currentLang = (localStorage.getItem(STORAGE_KEY) || navigator.language || 'de').slice(0,2).toLowerCase();
+  if(!SUPPORTED.includes(currentLang)) currentLang = 'de';
+
+  let activeAudio = null;
+  let activeBtn = null;
+
+  function fail(msg, detail){
+    const main = document.querySelector('.page');
+    const box = document.createElement('div');
+    box.className = 'fatal';
+    const strong = document.createElement('strong');
+    strong.textContent = msg;
+    box.appendChild(strong);
+    box.appendChild(document.createElement('br'));
+    box.appendChild(document.createTextNode(detail));
+    main.insertBefore(box, document.querySelector('.foot'));
+  }
+
+  function setLang(lang){
+    if(!SUPPORTED.includes(lang)) return;
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    try{ localStorage.setItem(STORAGE_KEY, lang); }catch(e){}
+    document.querySelectorAll('.lang-block,.lang-inline').forEach(el => {
+      const match = el.dataset.lang === lang;
+      el.classList.toggle('show', match);
+    });
+    document.querySelectorAll('.lang-pill').forEach(b => {
+      const match = b.dataset.lang === lang;
+      b.classList.toggle('on', match);
+      b.setAttribute('aria-pressed', match ? 'true' : 'false');
+    });
+  }
+
+  function fmtTime(sec){
+    if(!isFinite(sec) || sec < 0) sec = 0;
+    const s = Math.floor(sec);
+    return '0:' + String(s).padStart(2,'0');
+  }
+
+  function fmtTimeWithDuration(cur, dur){
+    if(!isFinite(dur) || dur < 0) return fmtTime(cur);
+    const c = Math.floor(cur), d = Math.floor(dur);
+    if(d < 60) return '0:' + String(c).padStart(2,'0');
+    const cm = Math.floor(c/60), cs = c%60, dm = Math.floor(d/60);
+    return cm + ':' + String(cs).padStart(2,'0');
+  }
+
+  function stopActive(){
+    if(activeAudio){
+      activeAudio.pause();
+      activeAudio.currentTime = 0;
+    }
+    if(activeBtn){
+      activeBtn.classList.remove('on');
+      setIcon(activeBtn, 'play');
+      activeBtn.setAttribute('aria-label', activeBtn.dataset.labelPlay);
+      const row = activeBtn.closest('.audio-row');
+      if(row){
+        row.classList.remove('on');
+        const bar = row.querySelector('.prog-bar');
+        if(bar) bar.style.width = '0%';
+      }
+    }
+    activeAudio = null;
+    activeBtn = null;
+  }
+
+  function renderCard(sp, messages){
+    const card = document.createElement('article');
+    card.className = 'bird-card';
+
+    const main = document.createElement('div');
+    main.className = 'bird-main';
+
+    const info = document.createElement('div');
+    info.className = 'bird-info';
+
+    const imgWrap = document.createElement('div');
+    imgWrap.className = 'bird-img-wrap';
+    const fallback = document.createElement('div');
+    fallback.className = 'bird-img-fallback';
+    fallback.textContent = sp.scientific.charAt(0);
+    imgWrap.appendChild(fallback);
+    if(sp.image){
+      const img = new Image();
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      // Bild SOFORT ins DOM hängen, sonst startet loading="lazy" bei einem
+      // losgelösten Element nie und onload feuert nicht. Fallback liegt per
+      // CSS darüber und wird bei erfolgreichem Laden ausgeblendet.
+      img.addEventListener('load', () => { fallback.style.display = 'none'; });
+      img.addEventListener('error', () => { img.remove(); }); // Fallback bleibt
+      img.src = sp.image;
+      imgWrap.appendChild(img);
+    }
+    main.appendChild(imgWrap);
+
+    const name = document.createElement('div');
+    name.className = 'bird-name';
+    const common = document.createElement('div');
+    common.className = 'common';
+    SUPPORTED.forEach(l => {
+      const span = document.createElement('span');
+      span.className = 'lang-inline';
+      span.dataset.lang = l;
+      span.textContent = sp.names[l] || sp.names.de;
+      common.appendChild(span);
+    });
+    const sci = document.createElement('div');
+    sci.className = 'sci';
+    sci.textContent = sp.scientific;
+    name.appendChild(common);
+    name.appendChild(sci);
+    info.appendChild(name);
+
+    const desc = document.createElement('div');
+    desc.className = 'bird-desc';
+    SUPPORTED.forEach(l => {
+      const p = document.createElement('span');
+      p.className = 'lang-inline';
+      p.dataset.lang = l;
+      p.textContent = sp.descriptions[l] || sp.descriptions.de;
+      desc.appendChild(p);
+    });
+    info.appendChild(desc);
+    main.appendChild(info);
+    card.appendChild(main);
+
+    const row = document.createElement('div');
+    row.className = 'audio-row';
+
+    const btn = document.createElement('button');
+    btn.className = 'play-btn';
+    btn.type = 'button';
+    setIcon(btn, 'play');
+    const labelPlay = (sp.names[currentLang] || sp.names.de) + ' — abspielen';
+    const labelPause = (sp.names[currentLang] || sp.names.de) + ' — pausieren';
+    btn.dataset.labelPlay = labelPlay;
+    btn.dataset.labelPause = labelPause;
+    btn.setAttribute('aria-label', labelPlay);
+    row.appendChild(btn);
+
+    const audio = new Audio();
+    audio.preload = 'none';
+    audio.src = sp.audio;
+
+    const prog = document.createElement('div');
+    prog.className = 'prog-bg';
+    const bar = document.createElement('div');
+    bar.className = 'prog-bar';
+    prog.appendChild(bar);
+
+    const time = document.createElement('div');
+    time.className = 'time-display';
+    time.textContent = '0:00';
+
+    const statusEl = document.createElement('div');
+    statusEl.className = 'audio-status';
+    SUPPORTED.forEach(l => {
+      const s = document.createElement('span');
+      s.className = 'lang-inline';
+      s.dataset.lang = l;
+      s.textContent = messages.audioPending[l] || messages.audioPending.de;
+      statusEl.appendChild(s);
+    });
+
+    let broken = false;
+
+    // Wird aufgerufen, wenn die Audiodatei fehlt oder nicht abspielbar ist.
+    // Dann erscheint statt des Players der dezente Hinweis "Aufnahme folgt".
+    function markBroken(){
+      if(broken) return;
+      broken = true;
+      if(activeBtn === btn) stopActive();
+      btn.disabled = true;
+      btn.setAttribute('aria-label', 'Aufnahme nicht verfügbar');
+      if(row.contains(prog)) row.removeChild(prog);
+      if(row.contains(time)) row.removeChild(time);
+      if(!row.contains(statusEl)) row.appendChild(statusEl);
+      setLang(currentLang);
+    }
+
+    audio.addEventListener('error', markBroken);
+
+    audio.addEventListener('timeupdate', () => {
+      if(!audio.duration) return;
+      bar.style.width = ((audio.currentTime / audio.duration) * 100).toFixed(1) + '%';
+      time.textContent = fmtTimeWithDuration(audio.currentTime, audio.duration);
+    });
+
+    audio.addEventListener('ended', stopActive);
+
+    btn.addEventListener('click', () => {
+      if(broken) return;
+      if(activeBtn === btn){
+        stopActive();
+        return;
+      }
+      if(activeBtn) stopActive();
+      activeAudio = audio;
+      activeBtn = btn;
+      btn.classList.add('on');
+      setIcon(btn, 'pause');
+      btn.setAttribute('aria-label', labelPause);
+      row.classList.add('on');
+      // preload="none": erst beim Tippen wird geladen (spart mobiles Datenvolumen)
+      audio.play().catch(markBroken);
+    });
+
+    // Optimistische Startansicht: Fortschrittsbalken + Zeit sind sichtbar.
+    // Erst wenn das Abspielen scheitert (Datei noch nicht hochgeladen),
+    // wird auf "Aufnahme folgt" umgeschaltet.
+    row.appendChild(prog);
+    row.appendChild(time);
+    card.appendChild(row);
+
+    return card;
+  }
+
+  function render(data){
+    // titles
+    document.getElementById('title-de').textContent = data.site.title.de;
+    document.getElementById('title-it').textContent = data.site.title.it;
+    document.getElementById('title-en').textContent = data.site.title.en;
+    document.getElementById('subtitle').textContent = SUPPORTED.map(l => data.site.subtitle[l]).join(' · ');
+
+    // poem — folgt dem Sprach-Toggle wie der Rest der Seite
+    const poem = document.getElementById('poem');
+    SUPPORTED.forEach(l => {
+      const p = document.createElement('p');
+      p.className = 'lang-block';
+      p.dataset.lang = l;
+      p.lang = l;
+      p.textContent = data.poem[l];
+      poem.appendChild(p);
+    });
+
+    // intro
+    SUPPORTED.forEach(l => {
+      document.getElementById('intro-'+l).textContent = data.intro[l];
+    });
+
+    // project
+    SUPPORTED.forEach(l => {
+      document.getElementById('project-title-'+l).textContent = data.project[l].title;
+      document.getElementById('project-body-'+l).textContent = data.project[l].body;
+    });
+
+    // cards
+    const cardsEl = document.getElementById('cards');
+    data.species.forEach(sp => {
+      cardsEl.appendChild(renderCard(sp, data.messages));
+    });
+
+    // footer
+    document.getElementById('partners').textContent = data.credits.partners.join(' · ');
+    const tech = document.getElementById('tech');
+    const techText = data.credits.technical || '';
+    // hyperlink capreolus.at if present
+    if(techText.includes('capreolus.at')){
+      const parts = techText.split('capreolus.at');
+      tech.appendChild(document.createTextNode(parts[0]));
+      const a = document.createElement('a');
+      a.href = 'https://capreolus.at';
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = 'capreolus.at';
+      tech.appendChild(a);
+      if(parts[1]) tech.appendChild(document.createTextNode(parts[1]));
+    } else {
+      tech.textContent = techText;
+    }
+
+    // apply current language to everything that just rendered
+    setLang(currentLang);
+  }
+
+  // wire up toggle buttons (banner pills exist in HTML from the start)
+  document.querySelectorAll('.lang-pill').forEach(b => {
+    b.addEventListener('click', () => setLang(b.dataset.lang));
+  });
+
+  // Daten cache-sicher laden, damit Änderungen an species.js sofort
+  // sichtbar werden (kein Hard-Reload nötig):
+  //  - auf http(s): Zeitstempel-Query umgeht den Browser-Cache
+  //  - auf file:// (Doppelklick): ohne Query, damit die Datei direkt
+  //    gefunden wird (lokale Dateien werden ohnehin frisch gelesen)
+  const dataUrl = (location.protocol === 'file:')
+    ? 'species.js'
+    : 'species.js?v=' + Date.now();
+  const dataScript = document.createElement('script');
+  dataScript.src = dataUrl;
+  dataScript.onload = () => {
+    if(window.ELFENWEG_DATA){
+      try{
+        render(window.ELFENWEG_DATA);
+      }catch(err){
+        fail('Die Seite konnte nicht aufgebaut werden.',
+             'Bitte species.js auf Tippfehler prüfen (Anführungszeichen, Kommas). Details: ' + String(err.message || err));
+      }
+    } else {
+      fail('Daten nicht gefunden.',
+           'species.js wurde geladen, enthält aber keine Daten (window.ELFENWEG_DATA fehlt).');
+    }
+  };
+  dataScript.onerror = () => {
+    fail('Daten nicht gefunden.',
+         'Die Datei species.js fehlt oder lädt nicht. Sie muss im selben Ordner wie index.html liegen.');
+  };
+  document.head.appendChild(dataScript);
+})();
+</script>
+</body>
+</html>

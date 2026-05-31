@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<svg class="bird" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mönchsgrasmücke">
+  <defs><clipPath id="clip_moenchsgrasmuecke"><path d="M 170 78 C 167 72 158.67 62.33 152 58 C 145.33 53.67 137 51.83 130 52 C 123 52.17 117.67 56.33 110 59 C 102.33 61.67 93 63.17 84 68 C 75 72.83 62 83.33 56 88 C 50 92.67 54.67 90.67 48 96 C 41.33 101.33 20.33 114.17 16 120 C 11.67 125.83 15.33 131 22 131 C 28.67 131 43.67 116.83 56 120 C 68.33 123.17 82.33 146.67 96 150 C 109.67 153.33 127.67 146.67 138 140 C 148.33 133.33 152.67 117.67 158 110 C 163.33 102.33 168 99.33 170 94 C 172 88.67 173 84 170 78 Z"></path></clipPath></defs>
+  <g>
+      <path d="M 88 148 L 88 170" stroke="#73726A" stroke-width="3" stroke-linecap="round" fill="none"></path>
+      <path d="M 88 170 l -7 5 M 88 170 l 6 5 M 88 170 l 0 6" stroke="#73726A" stroke-width="2.34" stroke-linecap="round" fill="none"></path>
+      <path d="M 106 148 L 106 170" stroke="#73726A" stroke-width="3" stroke-linecap="round" fill="none"></path>
+      <path d="M 106 170 l -7 5 M 106 170 l 6 5 M 106 170 l 0 6" stroke="#73726A" stroke-width="2.34" stroke-linecap="round" fill="none"></path></g>
+  <path d="M 170 78 C 167 72 158.67 62.33 152 58 C 145.33 53.67 137 51.83 130 52 C 123 52.17 117.67 56.33 110 59 C 102.33 61.67 93 63.17 84 68 C 75 72.83 62 83.33 56 88 C 50 92.67 54.67 90.67 48 96 C 41.33 101.33 20.33 114.17 16 120 C 11.67 125.83 15.33 131 22 131 C 28.67 131 43.67 116.83 56 120 C 68.33 123.17 82.33 146.67 96 150 C 109.67 153.33 127.67 146.67 138 140 C 148.33 133.33 152.67 117.67 158 110 C 163.33 102.33 168 99.33 170 94 C 172 88.67 173 84 170 78 Z" fill="#C9C7B6"></path>
+  <g clip-path="url(#clip_moenchsgrasmuecke)"><ellipse cx="94" cy="106" rx="120" ry="120" fill="#C9C7B6"></ellipse><ellipse cx="94" cy="84" rx="70" ry="48" fill="#8C8C7C" transform="rotate(-12 94 84)"></ellipse><ellipse cx="84" cy="106" rx="40" ry="24" fill="#7C7C6E" transform="rotate(-15 84 106)"></ellipse><ellipse cx="130" cy="62" rx="28" ry="18" fill="#23211E" transform="rotate(-8 130 62)"></ellipse><ellipse cx="144" cy="80" rx="18" ry="15" fill="#BFC0B4"></ellipse><path d="M 48 96 C 41.33 96 20.33 114.17 16 120 C 11.67 125.83 15.33 131 22 131 C 28.67 131 51.67 125.83 56 120 C 60.33 114.17 54.67 96 48 96 Z" fill="#76766A"></path><path d="M 63 107 q 6 4 13 1" stroke="#616156" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.55"></path><path d="M 75 110 q 6 4 13 1" stroke="#616156" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.55"></path><path d="M 87 113 q 6 4 13 1" stroke="#616156" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.55"></path></g>
+  
+  <path d="M 170 76 L 189 82 L 170 90 Z" fill="#3A3934"></path>
+  <circle cx="144" cy="71" r="3.4" fill="#1F1E1A"></circle><circle cx="145.088" cy="69.912" r="0.9520000000000001" fill="#FFFFFF" opacity="0.82"></circle>
+</svg>

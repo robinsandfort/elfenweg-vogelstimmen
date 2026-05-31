@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<svg class="bird" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kleiber">
+  <defs><clipPath id="clip_kleiber"><path d="M 176 72 C 173 66.67 165 57.67 158 54 C 151 50.33 142 49.67 134 50 C 126 50.33 118.67 53.67 110 56 C 101.33 58.33 91.33 59.33 82 64 C 72.67 68.67 60 79 54 84 C 48 89 50 89.33 46 94 C 42 98.67 31.33 107.33 30 112 C 28.67 116.67 32.67 121.67 38 122 C 43.33 122.33 51.67 110 62 114 C 72.33 118 86 142.67 100 146 C 114 149.33 135 141.33 146 134 C 157 126.67 161 110 166 102 C 171 94 174.33 91 176 86 C 177.67 81 179 77.33 176 72 Z"></path></clipPath></defs>
+  <g>
+      <path d="M 92 146 L 92 168" stroke="#C9A77E" stroke-width="3" stroke-linecap="round" fill="none"></path>
+      <path d="M 92 168 l -7 5 M 92 168 l 6 5 M 92 168 l 0 6" stroke="#C9A77E" stroke-width="2.34" stroke-linecap="round" fill="none"></path>
+      <path d="M 112 146 L 112 168" stroke="#C9A77E" stroke-width="3" stroke-linecap="round" fill="none"></path>
+      <path d="M 112 168 l -7 5 M 112 168 l 6 5 M 112 168 l 0 6" stroke="#C9A77E" stroke-width="2.34" stroke-linecap="round" fill="none"></path></g>
+  <path d="M 176 72 C 173 66.67 165 57.67 158 54 C 151 50.33 142 49.67 134 50 C 126 50.33 118.67 53.67 110 56 C 101.33 58.33 91.33 59.33 82 64 C 72.67 68.67 60 79 54 84 C 48 89 50 89.33 46 94 C 42 98.67 31.33 107.33 30 112 C 28.67 116.67 32.67 121.67 38 122 C 43.33 122.33 51.67 110 62 114 C 72.33 118 86 142.67 100 146 C 114 149.33 135 141.33 146 134 C 157 126.67 161 110 166 102 C 171 94 174.33 91 176 86 C 177.67 81 179 77.33 176 72 Z" fill="#C98A52"></path>
+  <g clip-path="url(#clip_kleiber)"><ellipse cx="96" cy="102" rx="120" ry="120" fill="#C98A52"></ellipse><ellipse cx="96" cy="82" rx="76" ry="50" fill="#6E8196" transform="rotate(-9 96 82)"></ellipse><ellipse cx="84" cy="100" rx="46" ry="26" fill="#5E7286" transform="rotate(-12 84 100)"></ellipse><ellipse cx="150" cy="110" rx="24" ry="24" fill="#C98A52"></ellipse><ellipse cx="154" cy="80" rx="19" ry="15" fill="#F2ECDD"></ellipse><path d="M 46 94 C 40.67 93.67 31.33 107.33 30 112 C 28.67 116.67 32.67 121.67 38 122 C 43.33 122.33 60.67 118.67 62 114 C 63.33 109.33 51.33 94.33 46 94 Z" fill="#56697C"></path><path d="M 63 101 q 6 4 13 1" stroke="#495969" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.55"></path><path d="M 75 104 q 6 4 13 1" stroke="#495969" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.55"></path><path d="M 87 107 q 6 4 13 1" stroke="#495969" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.55"></path><path d="M 172 71 Q 156 71 116 77" stroke="#23201C" stroke-width="6" fill="none" stroke-linecap="round"></path></g>
+  
+  <path d="M 176 72 L 208 79 L 176 88 Z" fill="#3C3F44"></path>
+  <circle cx="156" cy="71" r="3.6" fill="#23201C"></circle><circle cx="157.152" cy="69.848" r="1.0080000000000002" fill="#FFFFFF" opacity="0.82"></circle>
+</svg>
